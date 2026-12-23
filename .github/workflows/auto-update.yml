@@ -1,0 +1,65 @@
+name: Auto-update formulas
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: "One formula (for example rd-mcp); leave empty for every formula"
+        required: false
+        default: ""
+      tag:
+        description: "Release tag (for example v0.5.0); needs one formula, leave empty for the latest release"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Sync, commit and push each formula
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORMULA: ${{ github.event.inputs.formula || github.event.client_payload.formula }}
+          TAG: ${{ github.event.inputs.tag || github.event.client_payload.tag }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          status=0
+          if [ -n "$FORMULA" ]; then
+            ruby scripts/update-formula.rb "$FORMULA" "$TAG" || status=1
+          else
+            if [ -n "$TAG" ]; then
+              echo "::notice title=Tag ignored::A tag needs exactly one formula; using the latest release instead."
+            fi
+            ruby scripts/update-formula.rb || status=1
+          fi
+
+          for file in $(git diff --name-only -- Formula/); do
+            formula="${file##*/}"
+            formula="${formula%.rb}"
+            version=$(awk -F'"' '/^[[:space:]]*version "/{print $2; exit}' "$file")
+            git add "$file"
+            git commit -m "$formula $version"
+            echo "Updated $formula to $version" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          git fetch --quiet origin "$BRANCH"
+          git rebase --quiet "origin/$BRANCH"
+          git push --quiet origin "HEAD:$BRANCH"
+          exit "$status"

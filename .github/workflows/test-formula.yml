@@ -1,0 +1,67 @@
+name: Formula CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formulas:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: List formulas and check the updater's syntax
+        id: list
+        run: |
+          ruby -c scripts/update-formula.rb
+          names=$(find Formula -maxdepth 1 -name '*.rb' -exec basename {} .rb \; | jq -R . | jq -cs .)
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: formulas
+    if: needs.formulas.outputs.names != '[]'
+    name: ${{ matrix.name }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJson(needs.formulas.outputs.names) }}
+        os: [macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check Ruby syntax
+        env:
+          NAME: ${{ matrix.name }}
+        run: ruby -c "Formula/$NAME.rb"
+
+      - name: Add Homebrew to PATH on Linux
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v brew >/dev/null 2>&1; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+            echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Install from the tap and test
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          NAME: ${{ matrix.name }}
+          TAP: ${{ github.repository_owner }}/tap
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/$GITHUB_REPOSITORY_OWNER/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -sfn "$GITHUB_WORKSPACE" "$tap_dir"
+          brew trust --tap "$TAP" || true
+          brew install --verbose "$TAP/$NAME"
+          brew test --verbose "$TAP/$NAME"

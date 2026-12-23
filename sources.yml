@@ -1,0 +1,15 @@
+# Upstream of every formula in Formula/, read by scripts/update-formula.rb.
+#   upstream:   repository whose GitHub Releases the formula installs from
+#   checksums:  release asset holding the "<sha256>  <asset name>" lines
+#   assets:     release asset name for each target triple the formula uses;
+#               {version} is the release tag without its leading "v"
+formulas:
+  elevenlabs-cli:
+    # Archived; github.com/hongkongkiwi/elevenlabs-cli redirects to hongkongkiwi-archive/elevenlabs-cli.
+    upstream: hongkongkiwi/elevenlabs-cli
+    checksums: SHA256SUMS.txt
+    assets:
+      aarch64-apple-darwin: "elevenlabs-cli-v{version}-aarch64-apple-darwin.tar.gz"
+      x86_64-apple-darwin: "elevenlabs-cli-v{version}-x86_64-apple-darwin.tar.gz"
+      aarch64-unknown-linux-musl: "elevenlabs-cli-v{version}-musl-aarch64-unknown-linux-musl.tar.gz"
+      x86_64-unknown-linux-musl: "elevenlabs-cli-v{version}-musl-x86_64-unknown-linux-musl.tar.gz"
