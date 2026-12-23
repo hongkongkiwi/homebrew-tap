@@ -17,12 +17,12 @@ class ElevenlabsCli < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-musl-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "ad3c323cb128413b3c00c8713282c575f7b55c4ed57755091ff70acb03a40d7d"
+      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "14b014ea2e787e20572f77362b3096e924a4baf68322a5e00a50bd6d90b0175d"
     end
     on_intel do
-      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-musl-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "cb10a20f148b2093ad132e77358bf81850b36b9bdcd1e8fb55469fa74662ad92"
+      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "037b0150662458ad26f30119a24bf604dd09137debac88f94262447c489bf1ae"
     end
   end
 
