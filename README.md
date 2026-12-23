@@ -24,7 +24,7 @@ Related repositories: [Windows Scoop bucket](https://github.com/hongkongkiwi/sco
 
 ## Keeping formulas current
 
-[sources.yml](sources.yml) names, for every formula, the repository it is built from and how that repository's release assets are named. [auto-update.yml](.github/workflows/auto-update.yml) runs [scripts/update-formula.rb](scripts/update-formula.rb) once a day and on demand (Actions tab, with an optional formula and tag), and makes one commit per formula that changed.
+[sources.yml](sources.yml) names, for every formula, the repository it is built from and how that repository's release assets are named. [auto-update.yml](.github/workflows/auto-update.yml) runs [scripts/update-formula.rb](scripts/update-formula.rb) once a day and on demand (Actions tab, with an optional formula and tag), makes one commit per formula that changed, and then starts a Formula CI run, because GitHub starts none for commits made with the workflow's own token.
 
 The script reads the upstream's latest or a given release through the GitHub API, requires the release's checksums file to list every asset the formula installs and every download to match it, and then rewrites only the `version`, `url` and `sha256` lines. A formula is left untouched when any check fails.
 
