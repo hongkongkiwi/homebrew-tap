@@ -20,7 +20,7 @@ class ElevenlabsCli < Formula
       url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-musl-aarch64-unknown-linux-musl.tar.gz"
       sha256 "ad3c323cb128413b3c00c8713282c575f7b55c4ed57755091ff70acb03a40d7d"
     end
-    on_x86_64 do
+    on_intel do
       url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-musl-x86_64-unknown-linux-musl.tar.gz"
       sha256 "cb10a20f148b2093ad132e77358bf81850b36b9bdcd1e8fb55469fa74662ad92"
     end
