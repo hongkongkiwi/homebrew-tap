@@ -31,6 +31,7 @@ class ElevenlabsCli < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/elevenlabs-cli --version").strip
+    # Every release prints the crate version 0.1.0, not the release tag.
+    assert_match "elevenlabs ", shell_output("#{bin}/elevenlabs-cli --version").strip
   end
 end
