@@ -2,27 +2,27 @@ class ElevenlabsCli < Formula
   desc "Unofficial CLI for ElevenLabs text-to-speech API"
   homepage "https://github.com/hongkongkiwi/elevenlabs-cli"
   license "MIT"
-  version "0.1.7"
+  version "0.1.8"
 
   on_macos do
     on_arm do
-      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.7/elevenlabs-cli-v0.1.7-aarch64-apple-darwin.tar.gz"
-      sha256 "74ca73419ef7f27ea980f69a7e0ed24338be6a4e3d2a5dd5bd1385dc0c0d3918"
+      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-aarch64-apple-darwin.tar.gz"
+      sha256 "bdc4b779b799291bc90332a8901db24a5d743f41384907f767b34288de81c40b"
     end
     on_intel do
-      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.7/elevenlabs-cli-v0.1.7-x86_64-apple-darwin.tar.gz"
-      sha256 "aa4a6af00f851f0d456e372ba2a692e5e20e69436217def91fcf07b438f23a9e"
+      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-x86_64-apple-darwin.tar.gz"
+      sha256 "4037159ea59d56bbbe9ce173149678cbb14c0ce4ddd1902eea31e881e616417d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.7/elevenlabs-cli-v0.1.7-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "0a9430d3599cd986eebff38c6848f4a24687c7a11759b900cca65453b4ef9008"
+      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "14b014ea2e787e20572f77362b3096e924a4baf68322a5e00a50bd6d90b0175d"
     end
     on_intel do
-      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.7/elevenlabs-cli-v0.1.7-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fe86945c8a4c402c18c2325028e678bd82d4947cd91a927cba4f7b2048f32335"
+      url "https://github.com/hongkongkiwi/elevenlabs-cli/releases/download/v0.1.8/elevenlabs-cli-v0.1.8-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "037b0150662458ad26f30119a24bf604dd09137debac88f94262447c489bf1ae"
     end
   end
 
